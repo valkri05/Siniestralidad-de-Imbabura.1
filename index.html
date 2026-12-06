@@ -1,0 +1,507 @@
+<div id="imbabura-infografia">
+
+<style>
+:root{
+--vino:#800F35;
+--rosa:#F2DDE4;
+--gris:#666;
+--negro:#111;
+}
+
+#imbabura-infografia{
+font-family:Arial,Helvetica,sans-serif;
+max-width:1080px;
+margin:auto;
+background:#fff;
+color:#111;
+overflow:hidden;
+}
+
+.section{
+min-height:100vh;
+padding:40px 24px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+h1,h2{
+margin:0 0 15px;
+color:var(--vino);
+}
+
+.hero{
+text-align:center;
+}
+
+.big-number{
+font-size:64px;
+font-weight:700;
+color:var(--vino);
+}
+
+.btn{
+background:var(--vino);
+color:white;
+padding:14px 24px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+margin-top:20px;
+font-size:16px;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+.cards{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.card{
+flex:1;
+min-width:180px;
+background:var(--rosa);
+padding:20px;
+border-radius:16px;
+cursor:pointer;
+text-align:center;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.num{
+font-size:42px;
+font-weight:700;
+color:var(--vino);
+}
+
+.modal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.6);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:999;
+}
+
+.modal-content{
+background:white;
+padding:25px;
+border-radius:20px;
+max-width:500px;
+width:90%;
+}
+
+.close{
+float:right;
+cursor:pointer;
+font-weight:bold;
+}
+
+.bar-container{
+display:flex;
+align-items:flex-end;
+gap:30px;
+height:260px;
+margin-top:30px;
+}
+
+.bar{
+width:120px;
+background:var(--vino);
+cursor:pointer;
+transition:1s;
+border-radius:12px 12px 0 0;
+position:relative;
+}
+
+.bar span{
+position:absolute;
+top:-30px;
+left:50%;
+transform:translateX(-50%);
+font-weight:bold;
+}
+
+.canton-bars .bar{
+width:100%;
+height:40px;
+border-radius:10px;
+margin-bottom:15px;
+display:flex;
+align-items:center;
+padding-left:15px;
+color:white;
+}
+
+.tabs{
+display:flex;
+gap:10px;
+margin-bottom:20px;
+flex-wrap:wrap;
+}
+
+.tab{
+padding:10px 18px;
+background:#eee;
+cursor:pointer;
+border-radius:20px;
+}
+
+.tab.active{
+background:var(--vino);
+color:white;
+}
+
+.compare-bars{
+display:flex;
+justify-content:space-around;
+margin-top:30px;
+}
+
+.compare-item{
+text-align:center;
+}
+
+.final{
+text-align:center;
+}
+
+.footer{
+font-size:12px;
+color:#666;
+text-align:center;
+padding:30px;
+border-top:1px solid #ddd;
+}
+
+@media(max-width:768px){
+
+.big-number{
+font-size:48px;
+}
+
+.bar{
+width:90px;
+}
+
+.section{
+padding:24px 18px;
+}
+}
+</style>
+
+<section class="section hero" id="inicio">
+
+<h1>Los siniestros viales aumentan un 8 % en Imbabura durante 2026</h1>
+
+<div class="big-number">312</div>
+
+<p>Siniestros registrados entre enero y octubre de 2026</p>
+
+<button class="btn"
+onclick="document.getElementById('cifras').scrollIntoView({behavior:'smooth'})">
+Explorar investigación
+</button>
+
+</section>
+
+<section class="section" id="cifras">
+
+<h2>Explora las cifras</h2>
+
+<div class="cards">
+
+<div class="card"
+onclick="openModal('312 siniestros en 2026<br><br>2025: 289<br>2026: 312<br><b>+8 %</b>')">
+
+<div class="num counter" data-target="312">0</div>
+<p>Siniestros</p>
+
+</div>
+
+<div class="card"
+onclick="openModal('55 fallecidos en ambos años<br><br>2025: 55<br>2026: 55<br><b>Sin variación</b>')">
+
+<div class="num counter" data-target="55">0</div>
+<p>Fallecidos</p>
+
+</div>
+
+<div class="card"
+onclick="openModal('Lesionados<br><br>2025: 268<br>2026: 266<br><b>-0,75 %</b>')">
+
+<div class="num counter" data-target="266">0</div>
+<p>Lesionados</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2>Descubre el dato de los peatones</h2>
+
+<p>En 2026, casi la mitad de las personas fallecidas eran peatones.</p>
+
+<div class="bar-container">
+
+<div class="bar"
+style="height:160px"
+onclick="openModal('2025: 29,09 % de los fallecidos eran peatones.')">
+<span>2025</span>
+</div>
+
+<div class="bar"
+style="height:260px"
+onclick="openModal('2026: 47,27 %<br><br>Crecimiento de +18,18 puntos porcentuales.')">
+<span>2026</span>
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2>Explora los cantones</h2>
+
+<p>Los tres concentran cerca del 89 % de los siniestros provinciales.</p>
+
+<div class="canton-bars">
+
+<div class="bar"
+style="width:100%;background:#800F35"
+onclick="openModal('Ibarra: 183 siniestros')">
+Ibarra
+</div>
+
+<div class="bar"
+style="width:75%;background:#A62456"
+onclick="openModal('Otavalo: 62 siniestros')">
+Otavalo
+</div>
+
+<div class="bar"
+style="width:55%;background:#C6547D"
+onclick="openModal('Antonio Ante: 34 siniestros')">
+Antonio Ante
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2>Compara los años</h2>
+
+<div class="tabs">
+
+<div class="tab active" onclick="mostrarAnio(2025,this)">2025</div>
+
+<div class="tab" onclick="mostrarAnio(2026,this)">2026</div>
+
+</div>
+
+<div class="compare-bars">
+
+<div class="compare-item">
+<h3>Ibarra</h3>
+<div id="ibarra">197</div>
+</div>
+
+<div class="compare-item">
+<h3>Otavalo</h3>
+<div id="otavalo">44</div>
+</div>
+
+<div class="compare-item">
+<h3>Antonio Ante</h3>
+<div id="ante">23</div>
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2>Imbabura vs. Ecuador</h2>
+
+<div class="tabs">
+
+<div class="tab active"
+onclick="comparacion(1,this)">
+Siniestros
+</div>
+
+<div class="tab"
+onclick="comparacion(2,this)">
+Fallecidos
+</div>
+
+<div class="tab"
+onclick="comparacion(3,this)">
+Lesionados
+</div>
+
+</div>
+
+<div id="comparacionBox">
+
+<h3>Variación de siniestros</h3>
+
+<p><b>Imbabura:</b> +8 %</p>
+
+<p><b>Ecuador:</b> +16 %</p>
+
+</div>
+
+</section>
+
+<section class="section final">
+
+<h2>Más siniestros, pero el mismo número de fallecidos</h2>
+
+<button class="btn"
+onclick="window.scrollTo({top:0,behavior:'smooth'})">
+
+Volver a explorar los datos
+
+</button>
+
+</section>
+
+<div class="footer">
+
+Fuente: Agencia Nacional de Tránsito (ANT).<br>
+Periodo: enero-octubre de 2025 y 2026.
+
+</div>
+
+<div class="modal" id="modal">
+
+<div class="modal-content">
+
+<span class="close"
+onclick="closeModal()">
+
+✕
+</span>
+
+<div id="modalText"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function openModal(text){
+document.getElementById('modal').style.display='flex';
+document.getElementById('modalText').innerHTML=text;
+}
+
+function closeModal(){
+document.getElementById('modal').style.display='none';
+}
+
+function mostrarAnio(anio,el){
+
+document.querySelectorAll('.section .tab')
+.forEach(t=>t.classList.remove('active'));
+
+el.classList.add('active');
+
+if(anio===2025){
+document.getElementById('ibarra').innerHTML='197';
+document.getElementById('otavalo').innerHTML='44';
+document.getElementById('ante').innerHTML='23';
+}
+
+if(anio===2026){
+document.getElementById('ibarra').innerHTML='183';
+document.getElementById('otavalo').innerHTML='62';
+document.getElementById('ante').innerHTML='34';
+}
+}
+
+function comparacion(tipo,el){
+
+el.parentElement.querySelectorAll('.tab')
+.forEach(t=>t.classList.remove('active'));
+
+el.classList.add('active');
+
+let box=document.getElementById('comparacionBox');
+
+if(tipo===1){
+
+box.innerHTML=`
+<h3>Siniestros</h3>
+<p><b>Imbabura:</b> +8 %</p>
+<p><b>Ecuador:</b> +16 %</p>
+`;
+
+}
+
+if(tipo===2){
+
+box.innerHTML=`
+<h3>Fallecidos</h3>
+<p><b>Imbabura:</b> sin variación</p>
+<p><b>Ecuador:</b> +9,78 %</p>
+`;
+
+}
+
+if(tipo===3){
+
+box.innerHTML=`
+<h3>Lesionados</h3>
+<p><b>Imbabura:</b> -0,75 %</p>
+<p><b>Ecuador:</b> +11,72 %</p>
+`;
+
+}
+}
+
+const counters=document.querySelectorAll('.counter');
+
+counters.forEach(counter=>{
+
+const update=()=>{
+
+const target=+counter.getAttribute('data-target');
+
+const count=+counter.innerText;
+
+const inc=target/40;
+
+if(count<target){
+counter.innerText=Math.ceil(count+inc);
+setTimeout(update,30);
+}
+else{
+counter.innerText=target;
+}
+
+}
+
+update();
+});
+</script>
+
+</div>
